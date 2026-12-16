@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSIS SMK Mutiara Bangsa Kemiri — History is My Life</title>
+
+  <!-- Tailwind CSS & Konfigurasi Warna Navy - Emas -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#040b18', 900: '#07142b', 800: '#0c2247', 700: '#133266', 600: '#1b448a' },
+            gold: { 300: '#fde68a', 400: '#facc15', 500: '#eab308', 600: '#ca8a04' }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js"></script>
+</head>
+<body class="bg-navy-900 text-white antialiased">
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden"><span id="toast-message"></span></div>
+
+  <!-- 1. Header / Navbar Sticky + Tombol Mode Edit PIN -->
+  <header class="sticky top-0 z-40 bg-navy-950/90 border-b border-gold-400/35">
+    <!-- Logo OSIS, Judul, Kutipan "History is My Life", Menu Navigasi, Tombol Edit (Pengurus) -->
+  </header>
+
+  <!-- 2. Hero Menu Awal (Teks di Tengah + Background Foto Berjalan) -->
+  <section id="beranda" class="relative overflow-hidden min-h-[78vh] flex items-center bg-navy-950">
+    <div id="hero-bg-marquee" class="flex w-max h-full"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <h1 class="text-gold-400 font-extrabold">OSIS Mutiara Bangsa Kemiri</h1>
+      <p class="font-serif italic text-white">&ldquo;History is My Life&rdquo;</p>
+      <!-- Tombol: Kirim Aspirasi Siswa | Lihat 17 Pengurus | 1 Link Sosmed -->
+    </div>
+  </section>
+
+  <!-- 3. Galeri Foto Bersama Semua Anggota -->
+  <section id="galeri-anggota" class="py-16 bg-navy-900">
+    <img id="img-foto-bersama" alt="Foto Bersama Semua Anggota OSIS" />
+    <!-- Panel Upload Foto Bersama (Muncul saat Mode Edit Aktif) -->
+  </section>
+
+  <!-- 4. 5 Foto Kebersamaan dengan Animasi Berjalan (Marquee) -->
+  <section id="kebersamaan-berjalan" class="py-14 bg-navy-800/80">
+    <div id="kebersamaan-track" class="flex w-max gap-5"></div>
+    <!-- 5 Slot Upload Foto Kebersamaan (Muncul saat Mode Edit Aktif) -->
+  </section>
+
+  <!-- 5. Dokumentasi Kebersamaan, Kegiatan & Rapat -->
+  <section id="dokumentasi" class="py-16 bg-navy-800/75">
+    <!-- Filter: Semua | Kebersamaan | Kegiatan | Rapat -->
+    <div id="dokumentasi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- 6. Struktur 17 Anggota Pengurus OSIS -->
+  <section id="struktur" class="py-16 bg-navy-900">
+    <div id="struktur-17-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- 7. Program Kerja OSIS -->
+  <section id="proker" class="py-16 bg-navy-900">
+    <!-- Filter: Semua | Berjalan | Rencana | Terlaksana -->
+    <div id="proker-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- 8. Kotak Aspirasi Siswa & 1 Link Resmi Semua Sosmed -->
+  <section id="aspirasi" class="py-16 bg-navy-800/75">
+    <form id="form-aspirasi"><!-- Nama, Kelas/Jurusan, Kategori, Isi Aspirasi --></form>
+    <!-- Official Bio Link: WA (085776200901), IG (@osis_mutiarabangsa.kemiri), TikTok (@osis_mutiarabangsa) -->
+  </section>
+
+  <!-- 9. Footer & Modal Interaktif (PIN, Edit Anggota, Edit Proker, Edit Dok, Share Link, Lightbox) -->
+  <footer class="bg-navy-950 py-8 text-center">OSIS SMK MUTIARA BANGSA KEMIRI</footer>
+
+  <!-- 10. JavaScript State, Mode Edit PIN 'osismuba', Kompresi Canvas & Firebase Sync -->
+  <script>
+    const ADMIN_PIN = 'osismuba';
+    // State pengaturan, dokumentasi, 17 pengurus, proker, aspirasi + kompresi foto <canvas> + Firebase Firestore
+  </script>
+</body>
+</html>
